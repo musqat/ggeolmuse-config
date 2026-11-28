@@ -82,29 +82,9 @@ spring:
       port: ${SPRING_REDIS_PORT:6379}
       password: ${SPRING_REDIS_PASSWORD:}
 
-  # Kafka 공통 설정
+  # Kafka 브로커 주소
   kafka:
     bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
-    consumer:
-      group-id: ${spring.application.name:ggeolmuse}-consumer
-      auto-offset-reset: earliest
-      enable-auto-commit: false
-      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
-      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
-      properties:
-        spring.json.trusted.packages: "com.muscat.*"
-    producer:
-      key-serializer: org.apache.kafka.common.serialization.StringSerializer
-      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-      acks: all
-      retries: 3
-      properties:
-        compression.type: gzip
-        max.in.flight.requests.per.connection: 5
-        enable.idempotence: true
-    listener:
-      ack-mode: manual
-      type: batch
 
 # OpenAPI/Swagger
 springdoc:
