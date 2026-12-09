@@ -81,6 +81,20 @@ spring:
                     name: adminTradeCB
                     fallbackUri: forward:/fallback
 
+            - id: admin-chat-route
+              uri: http://chat-service:8000
+              predicates:
+                - Path=/api/admin/chat/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 5
+                    redis-rate-limiter.burstCapacity: 10
+                - name: CircuitBreaker
+                  args:
+                    name: adminChatCB
+                    fallbackUri: forward:/fallback
+
             # ===== User Service =====
             - id: user-login-route
               uri: http://user-service:8080
