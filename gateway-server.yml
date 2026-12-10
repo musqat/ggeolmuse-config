@@ -95,6 +95,20 @@ spring:
                     name: adminChatCB
                     fallbackUri: forward:/fallback
 
+            - id: admin-backtest-route
+              uri: http://backtest-service:8082
+              predicates:
+                - Path=/api/admin/backtest/**
+              filters:
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 5
+                    redis-rate-limiter.burstCapacity: 10
+                - name: CircuitBreaker
+                  args:
+                    name: adminBacktestCB
+                    fallbackUri: forward:/fallback
+
             # ===== User Service =====
             - id: user-login-route
               uri: http://user-service:8080
