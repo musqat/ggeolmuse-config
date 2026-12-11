@@ -213,6 +213,10 @@ spring:
               predicates:
                 - Path=/api/chat/**
               filters:
+                - name: RequestRateLimiter
+                  args:
+                    redis-rate-limiter.replenishRate: 2
+                    redis-rate-limiter.burstCapacity: 10
                 - name: CircuitBreaker
                   args:
                     name: chatServiceCB
