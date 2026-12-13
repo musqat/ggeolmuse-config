@@ -29,11 +29,10 @@ spring:
           timeout: 5000
           writetimeout: 5000
 
-# Keycloak (secret/public-url만 프로파일별)
+# Keycloak (secret 만 프로파일별)
 keycloak:
   credentials:
     secret: ${KEYCLOAK_SECRET}
-  public-url: ${KEYCLOAK_PUBLIC_URL}
 
 # 비즈니스 설정
 app:
@@ -42,10 +41,6 @@ app:
     verification:
       expiry-hours: ${EMAIL_EXPIRY_HOURS:24}
       base-url: ${APP_BASE_URL}
-  oauth:
-    redirect-uri: ${OAUTH_REDIRECT_URI}
-  frontend:
-    url: ${APP_FRONTEND_URL}
   market-data:
     url: ${MARKET_DATA_SERVICE_URL:http://market-data-service:8083}
   exchange-rate:

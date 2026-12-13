@@ -101,7 +101,7 @@ logging:
   level:
     root: INFO
     org.springframework.security: INFO
-    org.springframework.boot.actuator: WARN
+    org.springframework.boot.actuate: WARN
     org.springframework.cloud.gateway: INFO
     feign: DEBUG
     reactor.netty: WARN

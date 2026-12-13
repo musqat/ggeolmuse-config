@@ -61,8 +61,3 @@ backtest:
   run-limit:
     max-concurrent: 10
     wait: 5s
-
-# 서비스 URL
-app:
-  market-data:
-    url: ${MARKET_DATA_SERVICE_URL:http://market-data-service:8083}

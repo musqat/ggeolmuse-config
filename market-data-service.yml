@@ -32,20 +32,13 @@ alphavantage:
 
 # Korea EXIM 환율 API
 korea-exim:
-  enabled: true
   api:
     auth-key: ${KOREAEXIM_API_KEY:demo}
-  base-url: "https://www.koreaexim.go.kr/site/program/financial/exchangeJSON"
 
 # Yahoo Finance
 yahoo:
   finance:
     base-url: "https://query1.finance.yahoo.com"
-    timeout-seconds: 10
-    rate-limit-per-second: 10
-    retry:
-      max-attempts: 3
-      backoff-delay: 500
 
   # EC2 를 평일 07:00 에 켜는데 기동에 5~10분이 걸린다.
   # candle 을 07:00 에 두면 앱이 뜨기 전이라 그날 수집이 통째로 빠진다.
@@ -70,8 +63,6 @@ marketdata:
   symbol-collection:
     enabled: ${SYMBOL_COLLECTION_ENABLED:true}
     lookback-days: ${SYMBOL_LOOKBACK_DAYS:365}
-    collect-data: ${SYMBOL_COLLECT_DATA:true}
-    include-dividends: ${SYMBOL_INCLUDE_DIVIDENDS:true}
 
   symbol-loader:
     # 보통주가 아닌 것을 이름으로 거른다.
@@ -83,15 +74,8 @@ marketdata:
     # 0 = 무제한. 100 으로 두면 목록이 100개에서 잘린다
     max-symbols: ${SYMBOL_LISTING_MAX:0}
 
-  market-cap-collection:
-    enabled: ${MARKET_CAP_COLLECTION_ENABLED:true}
-    batch-size: ${MARKET_CAP_BATCH_SIZE:100}
-    log-interval: ${MARKET_CAP_LOG_INTERVAL:10}
-
   constants:
     fx:
-      default-base-rate: ${ggeolmuse.fx.default-rate}
-      scale: ${FX_SCALE:6}
       max-fallback-days: ${FX_FALLBACK_DAYS:7}
     batch:
       min-rpm: ${BATCH_MIN_RPM:1}
@@ -99,9 +83,6 @@ marketdata:
       millis-per-minute: 60000
     database:
       symbol-max-length: 16
-      currency-length: 3
-      decimal-precision: 19
-      decimal-scale: 8
     calculation:
       percent-scale: 4
       percentage-multiplier: 100
@@ -113,23 +94,3 @@ marketdata:
       incremental:
         enabled: ${FX_INCREMENTAL_ENABLED:true}
         default-days: ${FX_INCREMENTAL_DAYS:30}
-      scheduler:
-        enabled: ${FX_SCHEDULER_ENABLED:false}
-        cron: ${FX_SCHEDULER_CRON:0 10 11 * * MON-FRI}
-        zone: ${FX_SCHEDULER_ZONE:Asia/Seoul}
-
-  feed:
-    symbol:
-      enabled: ${SYMBOL_COLLECTION_ENABLED:true}
-      startup-delay: ${SYMBOL_STARTUP_DELAY:90}
-    schedule:
-      enabled: ${SCHEDULE_ENABLED:false}
-      cron: ${SCHEDULE_CRON:0 0 5 * * *}
-      timezone: ${SCHEDULE_TIMEZONE:America/New_York}
-      lookback-days: ${SCHEDULE_LOOKBACK:365}
-
-  cache:
-    price-data-ttl: ${CACHE_PRICE_TTL:300}
-    fx-rate-ttl: ${CACHE_FX_TTL:3600}
-    symbol-info-ttl: ${CACHE_SYMBOL_TTL:86400}
-    dividend-ttl: ${CACHE_DIVIDEND_TTL:86400}
