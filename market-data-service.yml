@@ -64,10 +64,6 @@ marketdata:
     enabled: ${SYMBOL_COLLECTION_ENABLED:true}
     lookback-days: ${SYMBOL_LOOKBACK_DAYS:365}
 
-  symbol-loader:
-    # 보통주가 아닌 것을 이름으로 거른다.
-    exclude-name-patterns: ${SYMBOL_EXCLUDE_NAME_PATTERNS:warrant, units,rights,preferred,depositary,notes due}
-
   # 종목 목록 출처. AlphaVantage LISTING_STATUS 를 쓴다.
   symbol-listing:
     only-major-exchanges: ${SYMBOL_LISTING_ONLY_MAJOR:true}
