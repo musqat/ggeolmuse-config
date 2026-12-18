@@ -1,7 +1,5 @@
 management:
   health:
-    kafka:
-      enabled: false
     redis:
       enabled: false
   endpoint:
@@ -16,19 +14,7 @@ management:
 alphavantage:
   api-key: ${ALPHAVANTAGE_API_KEY:demo}
   rate-limit-per-minute: ${ALPHAVANTAGE_RATE_LIMIT:75}
-  timeout-seconds: 15
   base-url: "https://www.alphavantage.co/query"
-  retry:
-    max-attempts: 3
-    backoff-delay: 1000
-  scheduler:
-    zone: ${ALPHAVANTAGE_SCHEDULER_ZONE:Asia/Seoul}
-    fx:
-      cron: ${ALPHAVANTAGE_SCHEDULER_FX_CRON:0 10 11 * * MON-FRI}
-    candle:
-      cron: ${ALPHAVANTAGE_SCHEDULER_CANDLE_CRON:0 0 7 * * MON-FRI}
-    marketcap:
-      cron: ${ALPHAVANTAGE_SCHEDULER_MARKETCAP_CRON:0 0 10 * * MON-FRI}
 
 # Korea EXIM 환율 API
 korea-exim:
