@@ -46,6 +46,10 @@ marketdata:
 
   provider: ${MARKETDATA_PROVIDER:yahoo}
 
+  # SEC 자동 접근 규칙의 연락처가 든 User-Agent(시크릿 SEC_USER_AGENT)
+  sec:
+    user-agent: ${SEC_USER_AGENT:}
+
   symbol-collection:
     enabled: ${SYMBOL_COLLECTION_ENABLED:true}
     lookback-days: ${SYMBOL_LOOKBACK_DAYS:365}
