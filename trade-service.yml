@@ -79,5 +79,3 @@ spring:
 trade:
   fee:
     default-rate: ${TRADE_FEE_RATE:0.0025}
-  calculation:
-    price-precision: ${PRICE_PRECISION:2}

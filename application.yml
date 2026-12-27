@@ -45,6 +45,9 @@ spring:
       pool-name: ${spring.application.name:GGeolmuse}-HikariPool
       # 새 커넥션마다 쿼리 한 건 60초 · 잠금 대기 10초 상한(넘으면 그 쿼리만 실패)
       connection-init-sql: "SET statement_timeout = '60s'; SET lock_timeout = '10s'"
+      data-source-properties:
+        # 응답 없는 DB 연결 대기 상한 5분(초 단위, 쿼리 상한 60초보다 길게)
+        socketTimeout: 300
 
   # JPA/Hibernate
   jpa:
@@ -103,14 +106,13 @@ logging:
     org.springframework.security: INFO
     org.springframework.boot.actuate: WARN
     org.springframework.cloud.gateway: INFO
-    feign: DEBUG
     reactor.netty: WARN
     org.hibernate.SQL: WARN
     org.hibernate.type.descriptor.sql.BasicBinder: WARN
     org.hibernate.orm.jdbc.bind: WARN
     org.springframework.kafka: INFO
     org.apache.kafka: WARN
-    com.muscat: DEBUG
+    com.muscat: INFO
 
 # Keycloak 공통 (secret만 프로파일별)
 keycloak:
