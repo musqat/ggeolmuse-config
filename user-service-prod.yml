@@ -39,7 +39,7 @@ app:
   mail:
     from: ${MAIL_FROM}
     verification:
-      expiry-hours: ${EMAIL_EXPIRY_HOURS:24}
+      expiry-hours: ${EMAIL_EXPIRY_HOURS:72}
       base-url: ${APP_BASE_URL}
   market-data:
     url: ${MARKET_DATA_SERVICE_URL:http://market-data-service:8083}
